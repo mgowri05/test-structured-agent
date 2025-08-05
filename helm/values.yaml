@@ -1,4 +1,3 @@
-
 # Configmap set when deploying in a k8s cluster.
 env:
   configmap: agent-svc-configmap
@@ -8,9 +7,8 @@ secrets:
   asatoSecret: asato-secret
 
 labels:
-  common: agent-svc
-  app: agent-svc
-
+  common: test-structured-agent
+  app: test-structured-agent
 replicaCount: 1
 containerPort: 8000
 
@@ -49,11 +47,11 @@ baseAgentConfig:
       endpoint: "https://api.dev.asato.ai/mcp/"
       tools:
         - websearch
-  type: "scheduled" # scheduled, conversational, event, Future learning, autonomous
+  type: "conversational" # scheduled, conversational, event, Future learning, autonomous
   schedule: "*/5 * * * *"
   scope: "tenant" # global
   shouldSummarize: "true"
-  maxTokens: 5000
+  maxTokens: 8000
   maxTokensBeforeSummary: 5000
   maxSummaryTokens: 4500
 # For local testing when you run local_run, keep single agent config.
